@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Krishna 💖 Be My Valentine</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      text-align: center;
+      padding-top: 80px;
+      overflow: hidden;
+    }
+
+    h1, h2 {
+      color: #880e4f;
+    }
+
+    .romantic-text {
+      font-size: 20px;
+      color: #6a1b9a;
+      max-width: 600px;
+      margin: 20px auto 40px;
+      line-height: 1.6;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 12px 24px;
+      margin: 15px;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+    }
+
+    #yes {
+      background-color: #ff4081;
+      color: white;
+    }
+
+    #no {
+      background-color: #fce4ec;
+      position: absolute;
+    }
+
+    #message {
+      margin-top: 30px;
+      font-size: 20px;
+      color: #6a1b9a;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Hey Krishna 💕</h1>
+
+  <div class="romantic-text">
+    From random smiles to quiet moments,  
+    you’ve become someone my heart feels safe with 💖  
+    So here I am, asking in my own little way…
+  </div>
+
+  <h2>Will you be my Valentine? 💘</h2>
+
+  <button id="yes" onclick="yesClicked()">YES 💖</button>
+  <button id="no" onmouseover="moveNo()">NO 😜</button>
+
+  <div id="message"></div>
+
+  <script>
+    const cuteMessages = [
+      "Krishnaaa… are you sure? 🥺",
+      "Nope 😏 try again!",
+      "My heart already chose you 💕",
+      "Wrong button, handsome 😜",
+      "You know it’s a YES 💖"
+    ];
+
+    function moveNo() {
+      const noBtn = document.getElementById("no");
+      const message = document.getElementById("message");
+
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 60);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+      const randomMsg = cuteMessages[Math.floor(Math.random() * cuteMessages.length)];
+      message.innerHTML = randomMsg;
+    }
+
+    function yesClicked() {
+      document.body.innerHTML = `
+        <h1>YAYYYY 😍💖</h1>
+        <h2>Krishna said YES!!! 💘</h2>
+        <p style="font-size:22px; max-width:600px; margin:20px auto;">
+          You just made my heart the happiest 💕  
+          This Valentine’s Day is officially ours 🌹
+        </p>
+        <p>Forever my favorite YES 😘</p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
